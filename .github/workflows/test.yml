@@ -38,20 +38,17 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - uses: pnpm/action-setup@v6
+      - uses: pnpm/setup@v3
         with:
-          package_json_file: ./frontend/package.json
+          working-directory: frontend
+          node-version-file: .node-version
           cache: true
-          cache_dependency_path: ./frontend/pnpm-lock.yaml
+          cache-dependency-path: pnpm-lock.yaml
+          install: true
+          require-lockfile: true
 
-      - uses: actions/setup-node@v7
-        with:
-          node-version-file: ./frontend/.node-version
-          cache: pnpm
-          cache-dependency-path: ./frontend/pnpm-lock.yaml
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile && pnpm openapi-ts
+      - name: Generate API client
+        run: pnpm openapi-ts
 
       - name: Lint
         run: pnpm lint
