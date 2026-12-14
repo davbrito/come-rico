@@ -17,5 +17,7 @@ export const servingsSchema = z
   .string()
   .refine(
     (v) => Number.isInteger(Number(v)) && Number(v) >= SERVINGS_MIN && Number(v) <= SERVINGS_MAX,
-    { message: `Entre ${SERVINGS_MIN} y ${SERVINGS_MAX}` },
+    {
+      message: `Entre ${SERVINGS_MIN} y ${SERVINGS_MAX}`,
+    },
   );

@@ -1,7 +1,7 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   "plugins": ["typescript", "unicorn", "oxc", "react", "import"],
-  "ignorePatterns": ["src/api"],
+  "ignorePatterns": ["src/api", "src/routeTree.gen.ts"],
   "categories": {
     "correctness": "error",
     "nursery": "warn",

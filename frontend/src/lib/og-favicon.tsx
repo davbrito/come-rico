@@ -50,10 +50,7 @@ function SvgPlate({ detailed = true }: { detailed?: boolean }) {
         />
         {detailed && <ellipse cx="27" cy="18" rx="9" ry="4" fill="#ffffff" opacity="0.55" />}
         {/* Caraotas */}
-        <path
-          d="M13 32 Q19 37 32 35 Q31 42 32 49 Q23 51 15 46 Q11 41 13 32Z"
-          fill="url(#beans)"
-        />
+        <path d="M13 32 Q19 37 32 35 Q31 42 32 49 Q23 51 15 46 Q11 41 13 32Z" fill="url(#beans)" />
         {detailed && <ellipse cx="19" cy="39" rx="4.5" ry="2.6" fill="#a78bfa" opacity="0.5" />}
         {/* Carne mechada */}
         <path
@@ -65,8 +62,26 @@ function SvgPlate({ detailed = true }: { detailed?: boolean }) {
         <rect x="14" y="47" width="22" height="6" rx="3" fill="url(#platano)" />
         <rect x="38" y="47" width="13" height="6" rx="3" fill="url(#platano)" />
         {detailed && [
-          <rect key="hl1" x="16" y="48.5" width="16" height="1.6" rx="0.8" fill="#ffcf8f" opacity="0.85" />,
-          <rect key="hl2" x="40" y="48.5" width="8" height="1.6" rx="0.8" fill="#ffcf8f" opacity="0.85" />,
+          <rect
+            key="hl1"
+            x="16"
+            y="48.5"
+            width="16"
+            height="1.6"
+            rx="0.8"
+            fill="#ffcf8f"
+            opacity="0.85"
+          />,
+          <rect
+            key="hl2"
+            x="40"
+            y="48.5"
+            width="8"
+            height="1.6"
+            rx="0.8"
+            fill="#ffcf8f"
+            opacity="0.85"
+          />,
         ]}
       </g>
       {/* Overall glass highlight */}

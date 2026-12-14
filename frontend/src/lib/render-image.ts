@@ -1,6 +1,6 @@
 import { Resvg } from "@resvg/resvg-js";
-import satori from "satori";
 import type { ReactNode } from "react";
+import satori from "satori";
 
 // Renders JSX to a PNG Response via satori (JSX -> SVG) + resvg (SVG -> PNG),
 // bypassing @vercel/og's ImageResponse: its Node bundle dynamic-requires "fs"
@@ -18,12 +18,13 @@ export async function renderPng(
   const svg = await satori(node as never, {
     width: options.width,
     height: options.height,
-    fonts: options.fonts?.map((font) => ({
-      name: font.name,
-      data: font.data,
-      weight: (font.weight ?? 400) as never,
-      style: font.style ?? "normal",
-    })) ?? [],
+    fonts:
+      options.fonts?.map((font) => ({
+        name: font.name,
+        data: font.data,
+        weight: (font.weight ?? 400) as never,
+        style: font.style ?? "normal",
+      })) ?? [],
   });
 
   const resvg = new Resvg(svg, {
