@@ -34,13 +34,13 @@ async function writeImageResponse(response: Response, filename: string) {
 await mkdir(publicDir, { recursive: true });
 
 await Promise.all([
-  writeImageResponse(await generateFavicon(), "favicon.png"),
-  writeImageResponse(await generatePwaIcon(192), "icon-192.png"),
-  writeImageResponse(await generatePwaIcon(512), "icon-512.png"),
+  generateFavicon().then((icon) => writeImageResponse(icon, "favicon.png")),
+  generatePwaIcon(192).then((icon) => writeImageResponse(icon, "icon-192.png")),
+  generatePwaIcon(512).then((icon) => writeImageResponse(icon, "icon-512.png")),
   // og-image.png, not og-image (no extension) — vercel.json rewrites the
   // extension-less /og-image URL used in meta tags to this file, since a
   // static file with no extension can't reliably get the right
   // Content-Type served automatically.
-  writeImageResponse(await generateOgImage(), "og-image.png"),
+  generateOgImage().then((icon) => writeImageResponse(icon, "og-image.png")),
   writeFile(path.join(publicDir, "favicon.svg"), svgFaviconMarkup()),
 ]);
